@@ -1,24 +1,25 @@
 #!/usr/bin/env bash
+# Google Cloud CLI を ~/.local/google-cloud-sdk にインストールする。
+# インストール済みなら何もしない（更新は `gcloud components update` で行う）。
 
-cd $(dirname $0)/..
-wd=$(pwd)
+# shellcheck source=lib.sh
+. "$(dirname "$0")/lib.sh"
 
-version=410.0.0-linux-x86_64
+sdk_dir="${HOME}/.local/google-cloud-sdk"
+if [[ -x "${sdk_dir}/bin/gcloud" ]]; then
+  log "Skip: ${sdk_dir} already installed"
+  exit 0
+fi
 
-set -eux
+log "Install Google Cloud CLI"
+# 途中で中断された不完全なディレクトリが残っていれば作り直す
+rm -rf "${sdk_dir}"
+mkdir -p "${HOME}/.local"
+curl -fsSL https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz |
+  tar -xz -C "${HOME}/.local"
 
-mkdir -p .tmp/gcloud && cd .tmp/gcloud
-
-curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-${version}.tar.gz
-
-tar -xf google-cloud-cli-${version}.tar.gz -C ${HOME}/.local
-
-${HOME}/.local/google-cloud-sdk/install.sh \
+"${sdk_dir}/install.sh" \
   --quiet \
   --usage-reporting false \
   --command-completion false \
   --path-update false
-
-rm -rf .tmp/gcloud
-
-cd ${wd}

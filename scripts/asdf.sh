@@ -1,74 +1,50 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
+# asdf 本体と、asdf/tools に列挙したツールをインストールする。
 
-cd $(dirname $0)/..
-wd=$(pwd)
+# shellcheck source=lib.sh
+. "$(dirname "$0")/lib.sh"
 
-set -ux
+ASDF_VERSION="v0.18.1"
 
-if [[ ! -d ${HOME}/.asdf ]]; then
-  git clone https://github.com/asdf-vm/asdf.git ${HOME}/.asdf --branch v0.18.0
-  make
-  mv ./asdf ${HOME}/.local/bin/
-fi
+install_asdf() {
+  if has asdf; then
+    log "Skip: asdf is already installed ($(asdf --version))"
+    return
+  fi
+  local arch
+  case "$(uname -m)" in
+    x86_64) arch=amd64 ;;
+    aarch64 | arm64) arch=arm64 ;;
+    *) echo "Unsupported arch: $(uname -m)" >&2; return 1 ;;
+  esac
+  log "Install asdf ${ASDF_VERSION}"
+  mkdir -p "${HOME}/.local/bin"
+  curl -fsSL "https://github.com/asdf-vm/asdf/releases/download/${ASDF_VERSION}/asdf-${ASDF_VERSION}-linux-${arch}.tar.gz" |
+    tar -xz -C "${HOME}/.local/bin" asdf
+}
 
-export PATH=${HOME}/.asdf/bin:${PATH}
+install_tools() {
+  local installed_plugins
+  installed_plugins="$(asdf plugin list 2>/dev/null || true)"
 
-ln -f -s ${wd}/asdf/default-npm-packages ${HOME}/.default-npm-packages
-ln -f -s ${wd}/asdf/default-python-packages ${HOME}/.default-python-packages
+  local name version url
+  # asdf や plugin のスクリプトに tools ファイルを stdin として渡さないよう fd 3 から読む
+  while read -r -u 3 name version url; do
+    [[ -z "${name}" || "${name}" == \#* ]] && continue
 
-asdf plugin add ghq
-asdf plugin add python
-asdf plugin add fzf
-asdf plugin add neovim
-asdf plugin add golang
-asdf plugin add nodejs
-asdf plugin add tmux
-asdf plugin add terraform
-asdf plugin add java
-asdf plugin add deno
-asdf plugin add kind https://github.com/reegnz/asdf-kind.git
-asdf plugin add tflint https://github.com/skyzyx/asdf-tflint
-asdf plugin add lazydocker https://github.com/comdotlinux/asdf-lazydocker.git
-asdf plugin add lazygit https://github.com/nklmilojevic/asdf-lazygit.git
-asdf plugin-add poetry https://github.com/asdf-community/asdf-poetry.git
-asdf plugin add lua
-asdf plugin add uv
-asdf plugin add golangci-lint
+    if grep -qxF "${name}" <<<"${installed_plugins}"; then
+      log "Skip: asdf plugin ${name} already added"
+    else
+      # url が空なら asdf のショートネームリポジトリから取得される
+      # shellcheck disable=SC2086
+      asdf plugin add "${name}" ${url}
+    fi
+    asdf install "${name}" "${version}"
+    asdf set -u "${name}" "${version}"
+  done 3<"${DOTFILES_DIR}/asdf/tools"
+}
 
-asdf install ghq latest
-asdf install python latest
-asdf install fzf latest
-asdf install neovim latest
-asdf install golang latest
-asdf install nodejs latest
-asdf install tmux latest
-asdf install terraform latest
-asdf install kind latest
-asdf install java openjdk-25
-asdf install deno latest
-asdf install tflint latest
-asdf install lazydocker latest
-asdf install lazygit latest
-asdf install poetry latest
-asdf install lua latest
-asdf install uv latest
-asdf install golangci-lint latest
-
-asdf set -u ghq latest
-asdf set -u python latest
-asdf set -u fzf latest
-asdf set -u neovim latest
-asdf set -u golang latest
-asdf set -u nodejs latest
-asdf set -u tmux latest
-asdf set -u terraform latest
-asdf set -u kind latest
-asdf set -u java openjdk-25
-asdf set -u deno latest
-asdf set -u tflint latest
-asdf set -u lazydocker latest
-asdf set -u lazygit latest
-asdf set -u poetry latest
-asdf set -u lua latest
-asdf set -u uv latest
-asdf set -u golangci-lint latest
+link_safe "${DOTFILES_DIR}/asdf/default-npm-packages" "${HOME}/.default-npm-packages"
+link_safe "${DOTFILES_DIR}/asdf/default-python-packages" "${HOME}/.default-python-packages"
+install_asdf
+install_tools

@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 
-cd $(dirname $0)/..
-wd=$(pwd)
+# shellcheck source=lib.sh
+. "$(dirname "$0")/lib.sh"
 
-set -eux
-
-ln -f -s ${wd}/tmux.conf ${HOME}/.tmux.conf
+link_safe "${DOTFILES_DIR}/tmux.conf" "${HOME}/.tmux.conf"

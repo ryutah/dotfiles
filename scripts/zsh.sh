@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-cd $(dirname $0)/..
-wd=$(pwd)
+# shellcheck source=lib.sh
+. "$(dirname "$0")/lib.sh"
 
-ln -f -s ${wd}/zshrc ${HOME}/.zshrc
+link_safe "${DOTFILES_DIR}/zshrc" "${HOME}/.zshrc"

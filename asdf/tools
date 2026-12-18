@@ -1,0 +1,20 @@
+# asdf で管理するツール一覧（scripts/asdf.sh が読み込む）
+# 書式: <plugin名> <version> [plugin リポジトリ URL]
+ghq           latest
+python        latest
+fzf           latest
+neovim        latest
+golang        latest
+nodejs        latest
+tmux          latest
+terraform     latest
+kind          latest  https://github.com/reegnz/asdf-kind.git
+java          openjdk-25
+deno          latest
+tflint        latest  https://github.com/skyzyx/asdf-tflint
+lazydocker    latest  https://github.com/comdotlinux/asdf-lazydocker.git
+lazygit       latest  https://github.com/nklmilojevic/asdf-lazygit.git
+poetry        latest  https://github.com/asdf-community/asdf-poetry.git
+lua           latest
+uv            latest
+golangci-lint latest

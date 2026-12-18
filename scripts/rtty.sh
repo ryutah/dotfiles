@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
-set -eux
+# shellcheck source=lib.sh
+. "$(dirname "$0")/lib.sh"
 
 go install github.com/skanehira/rtty@latest

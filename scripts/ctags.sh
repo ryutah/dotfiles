@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
+# universal-ctags をソースからビルドして /usr/local にインストールする。
+# 再実行すると最新のソースで再ビルドする。
 
-cd $HOME/.local/share
+# shellcheck source=lib.sh
+. "$(dirname "$0")/lib.sh"
 
-set -eux
-
-if [[ -d ctags ]]; then
-  rm -rf ctags
+src_dir="${HOME}/.local/share/ctags"
+if [[ -d "${src_dir}/.git" ]]; then
+  git -C "${src_dir}" pull --ff-only
+else
+  git clone https://github.com/universal-ctags/ctags.git "${src_dir}"
 fi
-git clone https://github.com/universal-ctags/ctags.git
-cd ctags
+
+cd "${src_dir}"
 ./autogen.sh
 ./configure --prefix=/usr/local
 make

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-cd $(dirname $0)/..
-wd=$(pwd)
+# shellcheck source=lib.sh
+. "$(dirname "$0")/lib.sh"
 
-set -eux
-ln -f -s ${wd}/gitconfig ${HOME}/.gitconfig
+link_safe "${DOTFILES_DIR}/gitconfig" "${HOME}/.gitconfig"
