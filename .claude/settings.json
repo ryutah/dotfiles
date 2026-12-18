@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/check.sh)",
+      "Bash(scripts/check.sh)",
+      "Bash(bash -n:*)",
+      "Bash(zsh -n:*)",
+      "Bash(shellcheck:*)"
+    ],
+    "ask": [
+      "Bash(./scripts/init_environment.sh:*)",
+      "Bash(scripts/init_environment.sh:*)"
+    ],
+    "deny": [
+      "Bash(sudo:*)"
+    ]
+  }
+}

@@ -20,3 +20,11 @@ My setup scripts
 - 設定ファイルは `scripts/lib.sh` の `link_safe` でシンボリックリンクを張る。既存の実ファイルは `*.bak.<日時>` に退避される。
 - PATH や GOPATH などの共通環境変数は `shell/env.sh` で管理し、`zshrc` とセットアップスクリプトの双方から読み込む。
 - asdf で入れるツールは `asdf/tools` に列挙する。
+
+## Check
+
+```sh
+./scripts/check.sh   # シェルスクリプト・zshrc・tmux.conf・JSON・AutoHotkey を静的にチェックする（何もインストールしない）
+```
+
+AI エージェント向けの作業ルールは `AGENTS.md` にまとめている。

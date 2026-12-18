@@ -67,3 +67,6 @@ $RECYCLE.BIN/
 *.lnk
 
 .tmp/
+
+# Claude Code local settings
+.claude/settings.local.json
