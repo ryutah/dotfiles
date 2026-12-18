@@ -21,6 +21,7 @@ zsh ./npm.sh
 zsh ./rtty.sh
 ./ngrok.sh
 ./lazygit.sh
+./ai.sh
 
 # 使わないかもなのでいったんコメントアウト
 # zsh ./ttyd.sh
