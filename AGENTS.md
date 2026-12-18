@@ -47,6 +47,6 @@
 ## 禁止・注意
 
 - 実際の `$HOME` に対して `init_environment.sh`、apt、sudo、各種インストーラーを、ユーザーの依頼なしに実行しない。
-- `windows/windows_terminal_settings.json` は Windows Terminal が自動で書き換える。作業に関係ない差分をコミットに混ぜない（`git add -A` を使わず、ファイルを指定して add する）。
+- `windows/windows_terminal_settings.json` は Windows Terminal の実際の設定からコピーして同期しているため、作業中にユーザーの同期による差分が入ることがある。作業に関係ない差分をコミットに混ぜない（`git add -A` を使わず、ファイルを指定して add する）。
 - `~/.gemini/config/mcp_config.json` には秘密情報が入る。リポジトリには `ai/gemini/mcp_config.template.json` だけを置き、実際の値はコミットしない。
 - `windows/auto-hot-key/lib/IME.ahk` は外部ライブラリをそのまま取り込んだものなので、編集しない。
