@@ -168,9 +168,9 @@ fi
 fpath=(${my_completions} ${fpath})
 
 # pipenv config
-if which pipenv > /dev/null 2>&1; then
-  eval "$(_PIPENV_COMPLETE=zsh_source pipenv)"
-fi
+# if which pipenv > /dev/null 2>&1; then
+  # eval "$(register-python-argcomplete pipenv)"
+# fi
 
 # aliass
 alias c="clear"
@@ -255,3 +255,10 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/ryutah/.local/bin:$PATH"
+export AGY_ADC_AUTH=true
+
+alias claude-auto='claude --setting-sources user,project,local'
