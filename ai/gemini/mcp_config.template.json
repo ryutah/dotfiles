@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gws-editor": {
+      "command": "gws-editor",
+      "env": {
+        "CLIENT_ID": "<YOUR_CLIENT_ID>",
+        "CLIENT_SECRET": "<YOUR_CLIENT_SECRET>",
+        "QUOTA_PROJECT": "<YOUR_GCP_PROJECT_ID>"
+      }
+    }
+  }
+}
