@@ -17,6 +17,12 @@ link_safe() {
 }
 
 # Antigravity (Gemini)
+if command -v agy >/dev/null 2>&1 || [ -x "${HOME}/.local/bin/agy" ]; then
+  echo "Skip: agy is already installed"
+else
+  curl -fsSL https://antigravity.google/cli/install.sh | bash
+fi
+
 mkdir -p "${HOME}/.gemini/config/skills"
 link_safe "${wd}/ai/shared_rules.md" "${HOME}/.gemini/config/shared_rules.md"
 link_safe "${wd}/ai/gemini/GEMINI.md" "${HOME}/.gemini/config/GEMINI.md"
@@ -64,6 +70,12 @@ else
 fi
 
 # Claude Code
+if command -v claude >/dev/null 2>&1 || [ -x "${HOME}/.local/bin/claude" ]; then
+  echo "Skip: claude is already installed"
+else
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
+
 mkdir -p "${HOME}/.claude"
 link_safe "${wd}/ai/shared_rules.md" "${HOME}/.claude/shared_rules.md"
 link_safe "${wd}/ai/claude/CLAUDE.md" "${HOME}/.claude/CLAUDE.md"
