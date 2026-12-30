@@ -8,6 +8,10 @@ set -uo pipefail
 
 cd "$(dirname "$0")/.." || exit 1
 
+# shellcheck source=lib.sh
+. scripts/lib.sh
+set +e # 1 つ失敗しても残りのチェックを続ける
+
 failed=0
 pass() { printf '\033[32mPASS\033[0m %s\n' "$1"; }
 fail() { printf '\033[31mFAIL\033[0m %s\n' "$1"; failed=1; }
@@ -67,8 +71,7 @@ else
 fi
 
 # --- AutoHotkey（WSL から Windows 側の AutoHotkey で検証） ---
-ahk="/mnt/c/Program Files/AutoHotkey/v2/AutoHotkey64.exe"
-if [[ -x "${ahk}" ]] && command -v wslpath >/dev/null 2>&1; then
+if ahk="$(find_autohotkey)"; then
   check "AutoHotkey /validate" "${ahk}" /ErrorStdOut /validate "$(wslpath -w windows/auto-hot-key/my_config.ahk)"
 else
   skip "AutoHotkey /validate (not on WSL or AutoHotkey v2 not installed)"
