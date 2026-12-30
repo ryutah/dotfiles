@@ -13,6 +13,7 @@
 
 steps=(
   apt
+  wsl
   zsh
   asdf
   rust
@@ -28,7 +29,6 @@ steps=(
   ai
   # 必要になったら有効化する
   # ttyd
-  # wsl
   # win32yank
 )
 

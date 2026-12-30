@@ -17,7 +17,7 @@ check() {
   if "$@"; then pass "${name}"; else fail "${name}"; fi
 }
 
-mapfile -t shell_scripts < <(git ls-files 'scripts/*.sh' 'shell/*.sh')
+mapfile -t shell_scripts < <(git ls-files 'scripts/*.sh' 'shell/*.sh' 'wsl/*.sh')
 
 # --- シェルスクリプト ---
 syntax_ok=true

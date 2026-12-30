@@ -11,6 +11,7 @@
 | `zshrc`, `tmux.conf`, `gitconfig`, `lazygit/` | ホームにリンクして使う設定ファイル | 現役 |
 | `asdf/` | asdf で入れるツール一覧（`tools`）と、言語ごとのデフォルトパッケージ | 現役 |
 | `ai/` | **ホームへ配る** AI エージェントの全体設定（`~/.claude`, `~/.gemini/config`）。`scripts/ai.sh` がリンクする | 現役 |
+| `wsl/` | WSL から Windows 側を呼び出すラッパー。`scripts/wsl.sh` が `~/.local/bin` にリンクする | 現役 |
 | `windows/` | Windows 側の設定（AutoHotkey, Windows Terminal, WSL など） | 現役 |
 | `mac/`, `linux/` | 以前の環境の設定 | 旧環境。依頼がない限り触らない |
 

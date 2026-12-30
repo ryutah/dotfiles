@@ -15,6 +15,8 @@ packages=(
   libwayland-egl-backend-dev libfreetype6-dev libfontconfig1-dev
   libxcb-xfixes0-dev libxkbcommon-dev libwebkit2gtk-4.1-dev llvm-dev libclang-dev
   graphviz graphviz-dev
+  libevent-dev libncurses-dev # tmux
+  tk-dev                      # python (tkinter)
 
   # python
   python3-tk

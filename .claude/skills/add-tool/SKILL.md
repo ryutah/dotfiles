@@ -18,7 +18,7 @@ description: >-
 |---|---|---|
 | asdf のプラグインがある CLI・言語ランタイム | `asdf/tools` | 書式は `<plugin名> <version> [plugin URL]`。ショートネームのリポジトリにないプラグインは URL を書く |
 | ビルド用ライブラリ・OS 寄りのツール | `scripts/apt.sh` の `packages` | 用途ごとのコメントの下に入れる。サードパーティのリポジトリが必要なら、リポジトリ追加の処理もこのスクリプトに書く |
-| Rust 製 CLI（crates.io） | `scripts/rust.sh` の `cargo install` | |
+| Rust 製 CLI（crates.io） | `scripts/rust.sh` の `cargo binstall` | ビルド済みバイナリがなければソースからビルドされる |
 | Node のグローバル CLI | `asdf/default-npm-packages` | nodejs をインストールするたびに入る。asdf の nodejs と関係なく常に必要なものだけ `scripts/npm.sh` に書く |
 | Python 製 CLI | `asdf/default-python-packages` | |
 | Go 製 CLI | `go install ...@latest` を行うスクリプト | `scripts/rtty.sh` が例 |

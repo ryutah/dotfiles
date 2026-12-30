@@ -23,6 +23,11 @@ install_asdf() {
     tar -xz -C "${HOME}/.local/bin" asdf
 }
 
+# python の latest は一覧の末尾にある free-threaded 版（3.x.yt）に解決されるため、通常版の最新を選ぶ
+latest_python() {
+  asdf list all python | grep -E '^[0-9]+(\.[0-9]+)+$' | tail -n 1
+}
+
 install_tools() {
   local installed_plugins
   installed_plugins="$(asdf plugin list 2>/dev/null || true)"
@@ -38,6 +43,9 @@ install_tools() {
       # url が空なら asdf のショートネームリポジトリから取得される
       # shellcheck disable=SC2086
       asdf plugin add "${name}" ${url}
+    fi
+    if [[ "${name}" == python && "${version}" == latest ]]; then
+      version="$(latest_python)"
     fi
     asdf install "${name}" "${version}"
     asdf set -u "${name}" "${version}"
