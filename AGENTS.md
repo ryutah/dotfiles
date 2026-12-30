@@ -20,8 +20,8 @@
 ## 編集するとすぐに反映されるファイル
 
 - `~/.zshrc`, `~/.tmux.conf`, `~/.gitconfig`, `~/.config/lazygit/config.yml` はこのリポジトリへのシンボリックリンク。
-- `windows/auto-hot-key/my_config.ahk` は Windows のスタートアップのショートカットから直接参照されている。
 - 壊すと次に開くシェルや次回ログインに影響するため、変更後は必ず下記の確認を行う。
+- `windows/auto-hot-key/` はリンクではなく Windows 側へのコピーなので、変更後に `scripts/autohotkey.sh` を実行するまで反映されない。
 
 ## 規約
 
@@ -41,7 +41,7 @@
 ./scripts/check.sh   # bash -n, shellcheck, zsh -n, tmux, JSON, AutoHotkey /validate
 ```
 
-- **セットアップスクリプトを動かして試す**: `HOME` をダミーディレクトリに差し替えて実行する（例: `HOME=$(mktemp -d) ./scripts/init_environment.sh tmux git`）。
+- **セットアップスクリプトを動かして試す**: `HOME` をダミーディレクトリに差し替えて実行する（例: `HOME=$(mktemp -d) ./scripts/init_environment.sh tmux git`）。ただし `autohotkey` ステップは `HOME` を差し替えても実際の Windows 側を変更するので、この方法では試さない。
 - **zshrc を変更したとき**: 変更前後で対話シェルの状態（エイリアス、`$_comps`、PATH）を比べる。p10k などが端末を必要とするので、`script -qc 'zsh -ic "..."' /dev/null` 経由で起動する。
 - **AutoHotkey**: キー操作の動作確認はエージェントにはできない。変更後はユーザーに確認してもらう。
 

@@ -8,7 +8,7 @@ Ubuntu on WSL2 と Windows の開発環境の設定ファイル・セットア�
 
 - Ubuntu on WSL2（sudo を使える）
 - git
-- リポジトリは `~/projects/github.com/ryutah/dotfiles` に clone する（ghq の root。AutoHotkey のショートカットなどがこのパスを前提にしている）
+- リポジトリは `~/projects/github.com/ryutah/dotfiles` に clone する（ghq の root）
 
 ```sh
 git clone https://github.com/ryutah/dotfiles.git ~/projects/github.com/ryutah/dotfiles

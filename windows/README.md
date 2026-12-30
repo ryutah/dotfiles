@@ -1,10 +1,10 @@
 # Windows
 
-Windows 側の設定ファイル。WSL 側のセットアップスクリプトでは配置しないので、手動で配置する。
+Windows 側の設定ファイル。AutoHotkey 以外は WSL 側のセットアップスクリプトでは配置しないので、手動で配置する。
 
 | ファイル | 配置先 | 配置方法 |
 |---|---|---|
-| `auto-hot-key/` | スタートアップフォルダのショートカット | [`auto-hot-key/README.md`](auto-hot-key/README.md) を参照 |
+| `auto-hot-key/` | `%USERPROFILE%\.dotfiles\auto-hot-key` | `scripts/autohotkey.sh` でコピーする（[`auto-hot-key/README.md`](auto-hot-key/README.md) を参照） |
 | `windows_terminal_settings.json` | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json` | コピーする（下記参照） |
 | `wslconfig` | `%USERPROFILE%\.wslconfig` | コピーし、PowerShell で `wsl --shutdown` して WSL を再起動する |
 | `wsl.conf` | WSL 内の `/etc/wsl.conf` | `sudo cp windows/wsl.conf /etc/wsl.conf` の後、`wsl --shutdown` で再起動する |

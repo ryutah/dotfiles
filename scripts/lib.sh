@@ -39,3 +39,26 @@ link_safe() {
   ln -s "${src}" "${dst}"
   log "Linked: ${dst} -> ${src}"
 }
+
+# win_env NAME
+# Windows 側の環境変数の値を出力する（WSL 専用）。
+win_env() {
+  # cmd.exe は WSL 側のカレントディレクトリを扱えず警告を出すので、Windows 側に移動して実行する
+  (cd /mnt/c && cmd.exe /c "echo %$1%" </dev/null | tr -d '\r')
+}
+
+# find_autohotkey
+# Windows 側の AutoHotkey v2 のパス（WSL 形式）を出力する。見つからなければ失敗する。
+# インストール先は、全ユーザー用なら Program Files、ユーザー単位なら LOCALAPPDATA になる。
+find_autohotkey() {
+  has wslpath && has cmd.exe || return 1
+  local base exe
+  for base in "/mnt/c/Program Files" "$(wslpath -u "$(win_env LOCALAPPDATA)")/Programs"; do
+    exe="${base}/AutoHotkey/v2/AutoHotkey64.exe"
+    if [[ -f "${exe}" ]]; then
+      printf '%s\n' "${exe}"
+      return 0
+    fi
+  done
+  return 1
+}

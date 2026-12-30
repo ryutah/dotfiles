@@ -14,6 +14,7 @@
 steps=(
   apt
   wsl
+  autohotkey
   zsh
   asdf
   rust
