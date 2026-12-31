@@ -26,6 +26,7 @@ git clone https://github.com/ryutah/dotfiles.git ~/projects/github.com/ryutah/do
 - 各ステップは再実行しても安全なように作ってある。ただし `asdf` / `rust` ステップは、再実行すると各ツールを最新版へ更新する。
 - 設定ファイルは `scripts/lib.sh` の `link_safe` でシンボリックリンクを張る。既存の実ファイルは `*.bak.<日時>` に退避される。
 - PATH や GOPATH などの共通環境変数は `shell/env.sh` で管理し、`zshrc` とセットアップスクリプトの双方から読み込む。
+- マシン固有のシェル設定は `~/.zshrc.local`（リポジトリ管理外）に書く。存在すれば `zshrc` の最後に読み込まれる。
 - asdf で入れるツールは `asdf/tools` に列挙する。
 
 ### 手動で行うこと
