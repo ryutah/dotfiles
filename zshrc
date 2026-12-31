@@ -209,3 +209,11 @@ compdef _gitignoreio gi
 # tabtab source for packages
 # uninstall by removing these lines
 [[ -f ~/.config/tabtab/zsh/__tabtab.zsh ]] && . ~/.config/tabtab/zsh/__tabtab.zsh || true
+
+########################################
+# Local
+########################################
+# このマシン固有の設定（リポジトリ管理外）。共通設定を上書きできるよう必ず最後に読み込む
+if [[ -r ~/.zshrc.local ]]; then
+  source ~/.zshrc.local
+fi
